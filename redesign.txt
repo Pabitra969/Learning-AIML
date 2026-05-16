@@ -1,0 +1,1058 @@
+
+ProvisCommerce AI
+Platform Redesign Document
+Client-Ready Product & Technical Brief
+
+Prepared For:  ProvisCommerce
+Prepared On:  21 March 2026
+Document Type:  Full Platform Redesign & Technology Recommendation
+Current Scope:  Merchant-facing frontend
+Target Outcome:  End-to-end SaaS platform — five product surfaces
+
+CONFIDENTIAL — FOR CLIENT USE ONLY
+
+
+1. Introduction
+ProvisCommerce AI is designed to become the central operating layer for e-commerce businesses — a single, unified SaaS platform that consolidates customer support, engagement, CRM workflows, chatbot operations, and growth automation in one place.
+The product vision goes well beyond a chatbot dashboard. It is a commerce intelligence platform that enables merchants to connect multiple stores, unify business data, deploy AI assistants, track customer behavior, build audience segments, and drive lifecycle engagement — all from a single workspace.
+
+Who This Platform Serves
+Single-store merchants who want to reduce operational fragmentation and run smarter customer interactions.
+Multi-store organizations managing multiple storefronts across Shopify, WooCommerce, and custom platforms.
+Platform operators (ProvisCommerce team) who need an internal admin console for governance, monitoring, and business control.
+
+Rather than managing support, segmentation, product knowledge, and messaging workflows across disconnected tools, the merchant should be able to run all of these capabilities together from one system. For the company operating the platform, this means building a scalable, multi-tenant SaaS product that can be governed centrally, monetized through subscription and usage models, and maintained operationally through a purpose-built admin console.
+
+2. What the Current Project Does
+The existing repository is a merchant-facing frontend application built with React, TypeScript, Vite, Tailwind CSS, shadcn/ui, and TanStack Query. It already covers a meaningful portion of the merchant workflow:
+
+✓  Authentication and user profile flows
+✓  Ticket-style conversation handling
+✓  Store creation and multi-store listing
+✓  Flagged message review
+✓  Knowledge data source management
+✓  Customer page with RFM presentation
+✓  Product data source management
+✓  Platform integration listing
+✓  Chatbot appearance customization
+✓  Store key and credential management
+✓  Live chatbot preview and playground
+✓  Script-based embed installation flow
+
+What Has Been Built vs. What Is Implied
+It is important to draw a clear line between what is implemented and what has been prototyped. The current application demonstrates a strong product direction — but it should be treated as a well-structured foundation rather than a finished enterprise product.
+
+Current Limitations to Address in v2
+No separate internal admin console — this is a critical gap for a multi-tenant product.
+Dashboard analytics are demo-oriented rather than backed by live production metrics.
+The customer area contains mock data and is not a completed CRM implementation.
+Local storage is used heavily for auth, session state, and appearance caching — acceptable for a prototype but must be replaced with secure session handling in v2.
+Placeholder logic and demo widget behavior indicate the product sits between prototype and production maturity.
+
+3. Product Goal
+The primary business goal of ProvisCommerce AI is to provide e-commerce owners with a centralized growth and support platform that combines AI-assisted customer interaction, commerce data integration, CRM-style customer visibility, and automated engagement workflows in one system.
+
+Core Outcomes the Platform Must Deliver
+	•	Improve support efficiency by allowing the chatbot to handle common conversations while enabling human takeover when needed.
+	•	Improve conversion and retention by connecting product knowledge, customer behavior, and messaging automation into a cohesive operating model.
+	•	Give merchants better visibility into their customers through RFM segmentation, store-level analytics, and conversation history.
+	•	Reduce tool fragmentation by consolidating chatbot management, store data synchronization, CRM integrations, messaging platforms, and growth workflows.
+
+For the Platform Operator
+The platform must function as a governed, scalable multi-tenant SaaS system.
+It should support central merchant governance, subscription and usage-based monetization, and operational monitoring through a dedicated internal admin console.
+
+4. Merchant Functionality
+4.1  Account & Store Management
+ProvisCommerce AI is a single-owner platform. One shop owner, one login, full access to everything they own. There are no roles, no team members, no invitations, and no permission levels. The owner is the only person who uses the platform — they set it up, manage it, and operate it entirely on their own.
+
+The Core Model — As Simple As It Gets
+One account. One login. One owner.
+The owner has full access to every feature — store settings, chatbot configuration, knowledge sources, conversations, campaigns, customer data, and billing.
+No role management screens, no invite flows, no permission tables. None of that complexity exists in this product.
+
+Onboarding — The First Question
+Immediately after creating an account, the owner is asked one question before anything else: do you manage one store or multiple stores? This single answer determines the entire navigation experience from that point forward. It is not a setting. It cannot be changed from a preferences page. It is a product branch that shapes how the owner interacts with the platform every time they log in.
+
+I manage one store
+I manage multiple stores
+Connect the store and go straight in. No store switcher, no portfolio screen, no intermediate step. Login always lands directly on the store dashboard.
+Connect all stores during onboarding. Login always lands on a portfolio overview. The owner picks a store to enter or reviews the summary across all stores from one screen.
+
+Login — Always One Account, One Owner
+There is exactly one login for the entire platform regardless of how many stores the owner manages. Authentication is at the account level. The owner never logs out of one store and into another — they simply switch stores from within the same session.
+
+	•	Single store — every login goes directly to the store dashboard. The platform behaves as if only one store exists because only one store does.
+	•	Multiple stores — every login goes to the portfolio overview. The owner sees all their stores at a glance, picks one to enter, and a store switcher in the top navigation lets them jump between stores without going back to the overview.
+
+What Changes Between Single and Multiple Store
+
+Navigation Element
+Single Store
+Multiple Stores
+Login destination
+Directly into the store dashboard
+Portfolio overview — all stores at a glance
+Store switcher
+Not shown — not needed
+Always visible in top navigation
+Portfolio analytics
+Not shown — not applicable
+Shown as a dedicated summary view
+Navigation depth
+Flat — one context, always
+Two levels — portfolio then individual store
+Who can access
+The owner, only
+The owner, only
+
+No Roles. No Invites. No Sharing.
+There is no concept of roles, permissions, or team members anywhere in this product.
+The owner does not invite anyone. Nobody else logs in. There is no admin vs member distinction.
+This keeps the product focused, fast to build, and easy for the owner to understand — every screen is built for one person who knows exactly what they are doing.
+
+4.2  Store Creation, Connection & Management
+Store management is the central navigation layer of the merchant experience. The create-store flow should validate the store URL, platform type, credentials, connection health, and synchronization readiness before onboarding begins.
+Each store record in the merchant dashboard should surface:
+	•	Platform type and connection status
+	•	Last synchronization time and health indicator
+	•	Chatbot deployment status
+	•	Active operational alerts
+
+For merchants managing multiple stores, the platform should also support portfolio-level reporting that aggregates metrics across all connected storefronts.
+
+4.3  Knowledge Data Sources
+The knowledge ingestion module directly determines chatbot quality. Merchants need the ability to build, maintain, and refine the knowledge base from which the AI assistant draws its answers.
+Supported ingestion sources:
+	•	Website URLs and sitemap URLs (multi-page crawls)
+	•	PDF and CSV file uploads
+	•	Manual Q&A entry for specific or sensitive topics
+	•	Future formats: DOCX, TXT, help-center syncs
+
+Beyond the upload itself, merchants must have operational visibility:
+	•	Source status, processing history, and last successful indexing run
+	•	Failure reason, retry capability, and freshness indication
+	•	Knowledge versioning and rollback — so accidental or outdated uploads can be undone
+
+Why This Matters
+Merchants should always know exactly what their chatbot is drawing from, when that content was last indexed, and whether any sources are stale or failed.
+Knowledge versioning and rollback protect against accidental data overwrites — a critical reliability requirement at production scale.
+
+4.4  Product Data Sources
+Product knowledge must be managed separately from general support content because the data model and update frequency are fundamentally different. Product data should be sourced directly from the connected store platform wherever possible, giving the AI access to:
+	•	Product titles, descriptions, categories, and collections
+	•	Variants, pricing, availability, and inventory context
+	•	Product images for visual identification in chat
+
+The sync system must support:
+	•	Scheduled sync and delta sync where supported by the platform API
+	•	CSV, PDF, or manual import as fallback when API access is unavailable
+	•	Sync history, schema validation, and error reporting
+
+Merchants must always know whether the chatbot is answering against current catalog data or stale information. In high-intent purchase conversations, outdated product data directly damages conversion and customer trust.
+
+4.5  Chatbot Setup & Configuration
+Merchants should have complete control over how the chatbot looks, speaks, and behaves. The v2 platform should evolve the current appearance and preview tooling into a fully configurable assistant system.
+Appearance & Voice
+	•	Widget colors, launcher style, and brand assets
+	•	Assistant name, greeting, and tone of voice
+	•	Personality presets and custom prompt policies
+	•	Language support and multilingual chat configuration
+
+Behavioral Configuration
+	•	Supported channels and allowed deployment domains
+	•	Business hours rules and out-of-office fallback behavior
+	•	Escalation triggers and handoff rules for agent takeover
+	•	Privacy banners and consent messaging where required by regulation
+
+4.6  Chatbot Deployment to the Storefront
+Deploying the chatbot to a live storefront should be as frictionless as possible. The platform supports a tiered installation model based on platform type:
+	•	Shopify — preferred via App Embed or Theme App Extension; fallback via theme layout snippet
+	•	WooCommerce — preferred via WordPress plugin; fallback via theme header/footer injection
+	•	Custom storefronts — script tag added to HTML layout or entry page
+
+The merchant UI should provide:
+	•	Auto-generated installation instructions tailored to the storefront platform
+	•	Widget identifier and public key for secure installation
+	•	Domain allowlist management to prevent unauthorized embedding
+	•	Test mode so merchants can validate the chatbot before going live
+
+4.7  Conversations, Messages & Human Handoff
+The message center should function as a unified conversation inbox. The chatbot handles the majority of interactions autonomously, while merchants and support agents can intervene at any point.
+Each conversation record should include:
+	•	Full transcript history and current owner
+	•	Status tracking: open, pending, resolved, closed
+	•	Escalation markers, flagged message indicators, and unread counts
+	•	Internal agent notes and customer identity context
+
+Human handoff must preserve complete conversational context. When an agent takes over, the full transcript and customer background should be immediately available — the customer should never need to repeat themselves.
+
+4.8  Flagged Messages & Answer Correction
+Flagged messages are not just an operational feature — they are the product's primary quality improvement feedback loop. The platform should treat them as a continuous learning mechanism.
+Each flagged conversation should capture:
+	•	The failure category: missing knowledge, outdated product data, hallucination risk, policy failure, or integration gap
+	•	Review ownership and resolution notes
+	•	Outcome type and any corrective action taken
+
+Strategic Importance
+A well-designed flagging workflow enables merchants to systematically identify why the chatbot underperformed and take targeted corrective action.
+Over time this creates a compounding quality improvement cycle — one of the key differentiators of a mature AI product.
+
+4.9  Customers & CRM Features
+The customer area should be rebuilt as a true Customer 360 workspace. Each customer profile should bring together identity, commerce history, support interactions, and behavioral signals in one unified view.
+Customer profiles should include:
+	•	Identity information and store relationship
+	•	Order history and commerce context
+	•	Conversation history across all channels
+	•	RFM segment assignment and movement history
+	•	Campaign participation and consent preferences
+
+The CRM layer should support:
+	•	Advanced filtering, search, and export
+	•	Saved audiences for recurring use in campaigns and automations
+	•	Segment-based actions for targeted outreach or escalation
+
+4.10  Automation & Campaigns
+Automation should be built around commerce and customer lifecycle events — giving merchants the ability to engage customers at the right moment without manual effort.
+Trigger sources:
+	•	RFM segment changes (new high-value, at-risk, dormant)
+	•	Abandoned cart or browse activity
+	•	Post-purchase follow-up and repeat purchase behavior
+	•	Chatbot interaction outcomes and support resolution events
+
+Delivery channels:
+	•	Email, WhatsApp, Telegram, and additional connected platforms
+
+Campaign management capabilities:
+	•	Audience rules, scheduling, throttling, and approval workflows
+	•	Message template management with variable substitution
+	•	Delivery status tracking and performance analytics
+	•	Audit of why each customer entered a journey and what outcomes were produced
+
+4.11  Integrations
+The platform should connect to the broader tools merchants already use, reducing friction and improving data quality.
+Supported integration categories:
+	•	Commerce platforms: Shopify, WooCommerce (core), plus future platform support
+	•	CRM systems: HubSpot and equivalent platforms
+	•	Messaging: WhatsApp Business, Telegram, SMS
+	•	Support platforms: Zendesk, Freshdesk
+	•	Analytics: Google Analytics 4
+	•	Custom: REST webhooks for bespoke system connections
+
+Each integration should expose connection status, auth health, last sync time, failure logs, and permission scope — so merchants always know whether their integrations are operating correctly.
+
+4.12  Analytics & Reporting
+Merchant reporting should span both operational and strategic dimensions:
+	•	Chatbot performance: containment rate, handoff rate, answer quality trend
+	•	Data source health: sync reliability, freshness, failure rates
+	•	Campaign performance: delivery, open, conversion
+	•	Customer segment movement: RFM cohort changes over time
+	•	Store-level and portfolio-level views for multi-store merchants
+
+4.13  Additional Merchant Requirements
+The following capabilities are not optional enhancements — they are baseline operational requirements for any platform that intends to serve real merchants at scale. Each one addresses a distinct operational need that merchants will expect from a production-grade SaaS product.
+
+Consent & Messaging Preference Management
+Any platform that sends messages to customers — via email, WhatsApp, or SMS — must manage consent at the customer level. Merchants need a consent registry that records when a customer opted in, through which channel, and for which message types. Customers must be able to opt out, and those preferences must be respected automatically across all automation and campaign flows. This is not only a product feature — in many regions it is a legal requirement under GDPR, TCPA, and similar frameworks.
+
+Audit & Change History
+The owner needs a traceable record of consequential actions across the platform. This includes changes to integrations and connection credentials, knowledge source updates and deletions, product sync configuration changes, campaign edits and approvals, and chatbot policy modifications. Audit history protects against accidental changes, helps debug operational issues, and gives the owner a clear picture of what changed and when.
+
+Saved Filters & Bulk Export
+Merchants who work with large customer bases, conversation volumes, or campaign histories need the ability to save complex filter configurations and re-apply them without rebuilding them each session. Bulk export — for customers, conversation records, campaign results, and sync logs — is essential for external reporting, CRM migrations, finance reconciliation, and compliance documentation. Exports should be available in standard formats such as CSV and JSON.
+
+Notification & Alert Center
+Merchants should not need to log in to discover that something has gone wrong. The platform should proactively surface important events: a data source sync has failed, a product import encountered errors, the chatbot deployment is misconfigured, a campaign hit a delivery threshold, or a store connection has become unhealthy. Notifications should be configurable by type and severity, with delivery options including in-app alerts and email digests.
+
+Subscription, Plan & Usage Visibility
+Merchants must always be able to see their current plan, what features and limits are included, how much of their quota they have consumed, and when their billing cycle renews. Unexpected overage charges or silent feature restrictions damage merchant trust significantly. Usage dashboards should be clear and real-time — showing chatbot message volume, campaign sends, data source storage, and API call counts against plan limits.
+
+API Credential Management & Key Rotation
+Merchants who integrate the platform with external systems via API or webhooks need the ability to manage their credentials securely. This includes generating API keys, viewing key metadata without exposing the secret value, revoking compromised keys immediately, and rotating keys on a schedule. Key rotation must be possible without downtime — the platform should support a brief overlap window where both old and new keys are valid during the transition.
+
+Security Settings & Session Controls
+The owner should be able to configure basic security settings for their account. This includes enabling two-factor authentication, setting session timeout duration, reviewing active sessions and revoking them remotely, and receiving alerts for suspicious login activity such as a login from an unrecognised device or location.
+
+Knowledge Versioning & Rollback
+Knowledge ingestion is a destructive operation if not managed carefully. A merchant who uploads a new version of their help documentation — or accidentally imports incorrect data — needs the ability to roll back to a previous known-good state without rebuilding from scratch. The platform should maintain a version history for each knowledge source, display what changed between versions, and allow rollback to any prior version with a single action.
+
+Prompt & Assistant Version Configuration
+As merchants refine their chatbot over time, they will experiment with different system prompts, tone configurations, and policy presets. The platform should allow merchants to maintain multiple assistant configurations, switch between them for testing, and promote a tested version to production with confidence. Version history for prompt configurations provides the same safety net as knowledge versioning — merchants can always revert if a new configuration underperforms.
+
+Install Diagnostics for Chatbot Deployment
+One of the most common support issues in any embedded widget product is a broken or misconfigured installation. The platform should provide merchants with an active diagnostics tool that validates whether the chatbot script is correctly installed on the target domain, whether the widget identifier matches the store record, whether domain allowlisting is configured correctly, and whether the chatbot is loading and initializing without JavaScript errors. This dramatically reduces time-to-resolution for installation issues.
+
+Multi-Store Portfolio Navigation
+Merchants who manage more than one storefront should be able to navigate between stores quickly without going through a full re-authentication or onboarding flow. The platform should provide a store switcher accessible from any primary navigation surface, with each store displaying its connection health, chatbot status, and recent activity at a glance. Portfolio-level views should aggregate key metrics across all stores so multi-brand operators can assess performance without reviewing each store individually.
+
+5. Admin Functionality
+The current repository does not include an internal admin product. However, the platform absolutely requires one. The admin console is not a version of the merchant UI with elevated permissions — it is a separate operational command center for the team running ProvisCommerce AI.
+
+5.1  Merchant & Store Governance
+Internal teams need the ability to review and manage all merchant accounts on the platform:
+	•	Review and verify connected stores and integration state
+	•	Activate, inactivate, or suspend merchant accounts
+	•	Inspect store metadata, data source history, product sync history, and install status
+	•	Monitor connection health across all tenants in real time
+
+5.2  Merchant Account Management
+Admin users should be able to manage:
+	•	Merchant account details, plan entitlements, and account status
+	•	Subscription state, usage quotas, credits, and billing exceptions
+	•	Secure support impersonation — always logged with a full, immutable audit trail
+
+5.3  Operational Monitoring
+Because the platform depends on store integrations, data pipelines, and AI runtime reliability, admins need comprehensive observability:
+	•	Sync job status and failure visibility across all tenants
+	•	Webhook failure tracking and retry management
+	•	Queue backlog monitoring and ingestion pipeline health
+	•	Tenant health dashboard and connector status overview
+	•	Alerting interface for critical platform events
+
+5.4  AI & Quality Oversight
+Internal teams must be able to identify and respond to AI quality issues:
+	•	Review flagged answers and quality trends across all tenants
+	•	Manage moderation events and escalation patterns
+	•	Administer prompt templates, policy presets, and assistant configurations
+	•	Distinguish between tenant-specific issues and systemic platform problems
+
+5.5  Audit, Security & Compliance
+Audit logs are a minimum requirement. The admin console must provide comprehensive event tracking:
+	•	Merchant-facing actions and internal support actions
+	•	Plan changes, credential changes, and activation events
+	•	All impersonation events with operator identity recorded
+	•	Security-sensitive operations and permission changes
+
+The console should also support data retention workflows, deletion requests, compliance documentation, and tiered permissions for internal staff.
+
+5.6  Billing & Commercial Controls
+If the platform is monetized by plan, seat count, chatbot volume, automation volume, or message volume, the admin console must provide commercial controls:
+	•	Plan management and subscription state inspection
+	•	Quota overrides and usage inspection per tenant
+	•	Billing exceptions and support-tier adjustments
+
+5.7  Additional Admin Requirements
+The following capabilities define what a mature internal operations console must provide. They are the difference between a platform that is operationally managed and one that is operationally blind. Each item below addresses a real operational, security, or compliance need that will arise as the merchant base grows.
+
+Merchant Approval & Suspension Controls
+Not every merchant who signs up should be automatically granted full platform access. The admin console should support a merchant approval workflow where new accounts can be reviewed before activation — particularly relevant if the platform is invite-only or operates in a moderated onboarding model. Equally important is the ability to suspend or deactivate a merchant immediately if abuse, payment failure, or policy violation is detected, without requiring a developer to intervene at the database level.
+
+Tenant Health Dashboard
+The admin team needs a single view that shows the operational health of every merchant on the platform at once. This dashboard should surface stores with failed sync jobs, chatbots that are not correctly deployed, integrations that have lost authentication, and data sources with recurring ingestion errors. The goal is to allow the operations team to proactively reach out to affected merchants before they file a support ticket — a key indicator of platform maturity.
+
+Connector & Sync Monitoring
+Store integrations are the foundation of the platform's data quality. Admins must be able to inspect the sync status of every connected store across the tenant base — including last successful sync time, current sync state, failure count, error type, and retry history. When a Shopify or WooCommerce connector breaks due to an API change or credential expiry, the admin team should know before merchants do and be able to triage the root cause quickly.
+
+Failed Job & Webhook Monitoring
+Background jobs underpin the platform's most critical functions: knowledge ingestion, product sync, embedding generation, campaign delivery, and automation triggers. When jobs fail, the admin console must provide full visibility — which job failed, at what step, with what error, and how many retries have been attempted. Webhook failures require the same treatment: delivery attempts, HTTP status codes, payload snapshots, and manual retry capability. Without this visibility, debugging production issues becomes guesswork.
+
+Feature Flags & Plan-Based Feature Gating
+The ability to control which features are available to which merchants — without a code deployment — is a fundamental requirement for operating a multi-tier SaaS product. Feature flags should allow the team to enable beta features for selected merchants, gate premium capabilities behind plan levels, run controlled rollouts of new functionality, and disable specific features for merchants on restricted or trial plans. This mechanism is also essential for incident response: if a feature causes issues, it can be disabled immediately across all tenants.
+
+Secure Impersonation with Audit Trail
+Support staff occasionally need to access a merchant account to diagnose an issue or demonstrate a configuration. Impersonation must be handled as a privileged, logged operation — never as a silent backdoor. Every impersonation session should record which internal user initiated it, which merchant account was accessed, what actions were taken during the session, and when the session ended. Merchants should ideally be notified that a support session occurred. This level of transparency is essential for trust and is increasingly required by enterprise customers and compliance frameworks.
+
+AI Quality Monitoring & Policy Management
+Operating a multi-tenant AI product means being responsible for answer quality across all merchant chatbots simultaneously. The admin console should provide aggregate quality metrics — flagged message rates, escalation rates, hallucination event counts, and moderation trigger rates — both platform-wide and per merchant. Admins should also be able to manage the system-level prompt policies and guardrail configurations that apply to all tenants, and push updated policies to the AI runtime without a full deployment cycle.
+
+Internal RBAC for Operations Staff
+The admin console itself must have its own role-based access control. Not every internal team member should have access to every admin capability. A customer success manager should be able to view merchant health and impersonate for support without being able to modify billing or push platform-wide feature flags. A finance team member should be able to inspect subscription state and usage without accessing AI quality controls. Internal permission separation reduces the risk of accidental changes and limits the blast radius of compromised internal accounts.
+
+Incident Reporting & Postmortem Tooling
+When the platform experiences an outage, degraded sync reliability, or AI quality incident, the team needs tools to document what happened, which merchants were affected, what the timeline was, and what remediation steps were taken. Incident records should be linkable to specific merchants and jobs so that affected tenants can be communicated with accurately. Postmortem documentation stored within the admin console creates institutional memory and supports ongoing reliability improvement.
+
+Operational Analytics Dashboard
+Beyond individual merchant health, the admin team needs platform-level analytics: total active merchants, total connected stores, aggregate chatbot message volume, sync job success rates over time, campaign delivery volumes, and AI usage metrics by model and token type. These metrics support business reporting, capacity planning, infrastructure cost attribution, and product roadmap decisions. A platform operating without this visibility is making strategic decisions based on incomplete information.
+
+Compliance Support & Data Retention Tooling
+As the platform grows, it will increasingly encounter data subject requests — merchants or their customers requesting data exports or deletions under GDPR, CCPA, or equivalent frameworks. The admin console must provide tooling to locate all data associated with a given subject, export it in a structured format, and execute verified deletion across the relevant data stores. Retention policy configuration — how long conversation records, customer profiles, and audit logs are kept — should be manageable through the console without requiring database access.
+
+Platform-Wide Alert Configuration
+The operations team must be able to configure alerts that fire based on platform-level thresholds — not just individual merchant events. Examples include: sync failure rate exceeding a threshold across more than a defined percentage of tenants, AI response latency rising above an acceptable ceiling, queue backlog growing beyond safe capacity, or webhook failure rates spiking. These alerts should be routable to the team's communication channels of choice — Slack, email, PagerDuty, or equivalent — and should include enough context to triage without needing to log into the console immediately.
+
+6. Frontend Architecture Recommendation
+The platform should use two separate frontend applications — one for merchants, one for admins — maintained together in a single monorepo. This structure provides clean separation of concerns without fragmenting the codebase.
+
+Why Separate Apps in One Monorepo?
+The merchant and admin surfaces serve different user groups, have different permission models, different navigation patterns, and different release requirements.
+Combining them into one runtime would create security, performance, and maintenance problems over time.
+A monorepo still allows shared packages — UI components, domain types, API contracts — to be maintained and evolved together.
+
+Recommended Frontend Stack
+
+Layer / Concern
+Technology
+Why It Was Chosen
+Next.js
+Application framework
+Superior structure, layouts, route separation, and monorepo scalability over a Vite SPA. Enables clean split between public and private surfaces.
+TypeScript
+Type system
+Shared domain types across merchant frontend, admin frontend, and backend APIs. Type safety compounds in value as the schema grows.
+Tailwind CSS
+Styling system
+Utility-first CSS with fast iteration. Avoids framework lock-in from heavier libraries like MUI or Ant Design.
+shadcn/ui + Radix
+Component system
+Accessible, composable primitives with full design freedom. Produces a custom product identity rather than a template-like appearance.
+Zustand
+Global client state
+Manages shared client-side state that lives outside the server layer — active store context, session, notifications, wizard flows, and UI state. Replaces the need for React Context or Redux entirely.
+TanStack Query
+Server state management
+Handles all API data — caching, background refetching, invalidation, retries, and async loading states. Complementary to Zustand, not competing.
+use-debounce
+Debounce utility
+Provides useDebouncedValue and useDebouncedCallback hooks for search inputs, filter bars, and live preview fields that trigger API calls.
+React Hook Form + Zod
+Forms & validation
+Reduces form complexity across store onboarding, integration setup, campaigns, and chatbot configuration.
+Recharts
+Data visualization
+Chosen over Apache ECharts. Recharts is built natively on React and D3 — components are declarative, composable, and integrate cleanly with TanStack Query data. ECharts has a richer feature set but uses an imperative, instance-based API that fights against React's rendering model. For SaaS dashboards, Recharts is the right fit.
+Storybook
+Component documentation
+Shared component inventory across merchant and admin surfaces — improves velocity, consistency, and onboarding.
+
+Client-Side State Architecture
+One of the most important structural decisions in the frontend is understanding what each state management tool is responsible for and ensuring those boundaries are never crossed. In this platform, Zustand and TanStack Query are complementary — they cover entirely different concerns.
+
+The Core Distinction
+TanStack Query owns anything that comes from the server — API responses, paginated lists, sync job status, conversation records, customer data.
+Zustand owns anything that is purely client-side and needs to be shared across components or routes — session context, active store, notification queue, multi-step wizard state, UI preferences.
+Together they eliminate the need for Redux entirely, with significantly less boilerplate and better developer experience.
+
+What Zustand Manages in the Merchant & Admin Apps
+
+Zustand Store
+State It Manages
+Auth & Session Store
+Current owner identity, account ID, plan tier, and session validity. Accessed by every protected route across the app.
+Active Store Store
+Which store the merchant is currently operating in. Persists across route changes. Auto-set on login for single-store owners. Drives all store-scoped API queries via TanStack Query.
+Notification Store
+Toast queue, unread alert count, and real-time platform event updates pushed in via WebSocket. Components subscribe to this store to render notification badges and banners.
+Wizard / Flow Store
+Multi-step state for store onboarding, campaign builder, chatbot configuration stepper, and integration setup. State must survive route transitions between wizard steps.
+UI Preference Store
+Sidebar collapsed or expanded, active filter presets, selected table columns, and other layout preferences the user expects to persist across the session.
+Impersonation Store (Admin)
+Active impersonation session details — which merchant is being accessed, impersonating operator identity, and session start time for the audit trail display.
+
+What TanStack Query Manages
+TanStack Query handles every piece of state that originates from the server. This includes store records and connection health, knowledge source status and sync history, product sync data, conversation lists and message threads, customer profiles and RFM data, campaign performance, analytics metrics, and all admin monitoring data. TanStack Query's caching layer means these API responses are intelligently reused across components without redundant network requests, and invalidation ensures data stays fresh after mutations.
+
+Debounce Strategy
+The use-debounce library provides two hooks that cover all debounce needs in the platform. useDebouncedValue is used when a value needs to delay before triggering a downstream effect — for example, a search input whose value feeds a TanStack Query key. useDebouncedCallback is used when a function call itself needs to be debounced — for example, a filter change handler that fires an API request. A standard debounce delay of 300ms applies to most search and filter inputs. Live preview fields in the chatbot configurator may use a slightly longer 500ms delay to avoid excessive re-renders during typing.
+
+Why Not Redux Toolkit?
+Redux Toolkit is the most capable option but is not the right fit at this stage. It requires more boilerplate, a steeper onboarding curve for new engineers, and introduces DevTools dependencies that add complexity without proportionate value. Redux makes sense at the scale of Shopify or Notion where state logic is genuinely complex enough to warrant it. Zustand achieves the same outcome for this platform with a fraction of the setup, and can be incrementally replaced if the product ever grows to a point where Redux is justified.
+
+Complete State Management Model
+
+Concern
+Tool
+Applies To
+Server data — API, cache, sync status
+TanStack Query
+Merchant app, Admin app
+Global client state — session, active store, nav
+Zustand
+Merchant app, Admin app
+Multi-step wizard & flow state
+Zustand
+Merchant app, Admin app
+Notification & real-time event queue
+Zustand
+Merchant app, Admin app
+Chat widget session, messages & UI state
+Zustand
+Chatbot widget only
+Debounced search inputs & filter callbacks
+use-debounce
+Merchant app, Admin app
+Form state & validation
+React Hook Form + Zod
+Merchant app, Admin app
+
+7. Chatbot Frontend Tech Stack
+The storefront chatbot is not a page inside the merchant dashboard. It is a separate frontend surface with its own performance and compatibility requirements. The chatbot widget must load fast, operate safely inside third-party storefronts, and remain maintainable across many merchant brands.
+
+Recommended Chatbot Widget Stack
+
+Layer / Concern
+Technology
+Why It Was Chosen
+React + TypeScript
+Widget UI framework
+The widget handles message history, stateful transitions, forms, branding, handoff states, and consent messaging — complex enough to warrant React.
+tsup
+Build tooling
+Chosen over Vite and Rollup. Vite is optimised for applications, not library/widget bundles. Rollup requires significant manual configuration. tsup is zero-config, TypeScript-first, outputs both ESM and CJS, and consistently produces the smallest bundle sizes for embedded widget use cases — critical for storefront performance.
+Zustand
+Widget state management
+Manages widget-specific client state: chat session ID, message history, widget open/closed, typing indicator, handoff status, and consent state. The same tool used in the merchant and admin apps — no new dependency introduced.
+Shadow DOM
+Isolation strategy
+Chosen over iframe isolation. iframes introduce postMessage complexity for bidirectional communication, break native scroll behaviour on mobile storefronts, and cause z-index stacking issues across Shopify and WooCommerce themes. Shadow DOM provides full CSS and JS encapsulation without any of these runtime complications, and keeps the widget in the same browser context for simpler event handling.
+WebSocket client
+Real-time communication
+Chosen over SSE for the widget. The chat interface is bidirectional — customers send messages, the server streams responses, agents join and send. WebSocket supports both directions over a single persistent connection. SSE is unidirectional (server to client only) and is better suited to admin monitoring feeds than interactive chat.
+Scoped CSS variables
+Theming system
+Allows per-merchant brand customization — colors, fonts, launcher style — without stylesheet conflicts in the host storefront.
+i18next + react-i18next
+Internationalization
+Chosen as the explicit i18n library. i18next is the most widely adopted i18n framework in the React ecosystem, supports lazy-loaded locale files to keep the initial widget bundle small, and handles pluralization, interpolation, and locale fallback out of the box.
+
+Zustand in the Widget vs. the Merchant App
+Zustand serves a different purpose in the widget than it does in the merchant and admin apps. In the apps, Zustand manages complex, multi-domain client state that spans routes and components. In the widget, Zustand manages a small, tightly scoped set of state — everything needed to run one chat session in one browser tab. The widget's Zustand store is deliberately minimal:
+
+	•	Session state — widget ID, session token, initialization status
+	•	Message history — the running list of messages in the current conversation
+	•	UI state — widget open or closed, minimized, loading indicator, scroll position
+	•	Handoff state — whether a human agent has joined and agent presence signal
+	•	Consent state — whether the customer has accepted any required privacy notice
+
+There is no TanStack Query in the widget because the widget does not make REST API calls in the traditional sense. Communication happens over WebSocket for real-time message exchange, with a single initialization fetch when the widget first loads. This keeps the widget bundle small and the dependency footprint minimal.
+
+8. Storefront Integration Model
+Because the current repository already implies a script-based embed model, the redesign formalizes exactly how the chatbot integrates with merchant storefronts across different platforms.
+
+Primary Installation Method — CDN Script Embed
+The recommended installation method is a CDN-hosted JavaScript snippet. The merchant adds a single script tag to their storefront layout:
+
+<script
+  src="https://cdn.proviscommerce.ai/chatbot.js"
+  data-widget-id="STORE_WIDGET_HASH"
+  data-position="bottom-right"
+  data-theme="auto"
+  defer
+></script>
+
+Platform-Specific Installation Paths
+Shopify
+	•	Preferred: Shopify App Embed or Theme App Extension
+	•	Fallback: Add script snippet to theme layout file
+
+WooCommerce
+	•	Preferred: WordPress / WooCommerce plugin
+	•	Fallback: Inject script via theme header, footer, or template hook
+
+Custom Storefronts
+	•	Add script tag to HTML layout, index.html, or entry template
+
+Security & Deployment Architecture
+
+Layer / Concern
+Technology
+Why It Was Chosen
+CDN delivery
+Global distribution
+Centralized script hosting enables instant updates, rollbacks, and controlled rollouts without merchant site changes.
+Widget hash / signed token
+Store identity
+Each installation is tied to a unique, verifiable store identifier. Unauthorized embedding is rejected at the API layer.
+Domain allowlisting
+Tenant security
+Widgets only activate on merchant-approved domains. Prevents credential theft and cross-tenant abuse.
+Versioned script loader
+Deployment safety
+Allows feature evolution, A/B rollouts, and emergency rollback without touching merchant site templates.
+Config loader endpoint
+Runtime configuration
+Widget configuration is fetched at runtime rather than baked into the snippet, enabling dynamic updates.
+Webhooks
+Install state sync
+Synchronizes installation events, disconnections, and store metadata changes back to the platform.
+
+9. Backend Architecture Recommendation
+The recommended backend architecture is a modular monolith built with NestJS and TypeScript. This is the right fit for the current development stage: it provides clean domain separation without the early operational overhead of microservices.
+
+Why Not Microservices Yet?
+Microservices require significant DevOps investment, add distributed system complexity, and slow down early-stage product iteration.
+A well-structured modular monolith delivers the same domain separation, can be debugged more simply, and can extract high-load services later once real scale demands it.
+This is the approach taken by many successful SaaS products at this stage of maturity.
+
+Recommended Backend Stack
+
+Layer / Concern
+Technology
+Why It Was Chosen
+NestJS + TypeScript
+Application framework
+Handles modularity, dependency injection, and growth across many bounded domains: auth, stores, integrations, knowledge, campaigns, CRM, and admin.
+PostgreSQL
+Primary relational database
+The core data is highly relational. Tenants, stores, users, plans, campaigns, conversations, and audit logs all benefit from relational integrity.
+Qdrant
+Vector search database
+Purpose-built multi-tenant vector database. Filtered HNSW indexing scopes every search to the querying merchant's vectors at the index level — not in application code. Scales cleanly as merchant count grows without degrading search performance across tenants.
+Redis 7+
+Caching & session layer
+Fast ephemeral storage for rate limiting, session state, feature flags, and queue coordination. Version 7+ required — BullMQ depends on Redis stream commands introduced in Redis 6.2, and Redis 7 adds multi-part AOF for better persistence reliability.
+BullMQ
+Job queue & background tasks
+Data ingestion, sync operations, embedding generation, and automations are naturally async. BullMQ provides retries, exponential backoff, job prioritisation, and a built-in monitoring UI (Bull Board). Chosen over alternatives like Agenda or Bee-Queue for its reliability, TypeScript support, and Redis Streams foundation.
+Cloudflare R2
+File & media storage
+Chosen over AWS S3. R2 is S3-compatible — zero code change to migrate — but has zero egress fees. For a RAG platform processing large volumes of PDFs, CSVs, and documents, S3 egress costs compound quickly. R2 eliminates this entirely while keeping the same API interface.
+WebSocket (chat) + SSE (monitoring)
+Real-time layer
+WebSocket for bidirectional chat sessions in the merchant message center. SSE for unidirectional admin monitoring feeds — queue metrics, sync job status, and tenant health updates that only flow server-to-client. Each protocol used where it is the natural fit.
+
+Why Qdrant Over pgvector — The Multi-Tenancy Decision
+pgvector is a PostgreSQL extension that adds vector search capability. For a single-tenant app it works well. For a multi-tenant platform like ProvisCommerce it has a fundamental problem: similarity searches scan the entire index and filter by merchant ID after the fact, wasting compute on every other merchant's vectors.
+As the platform grows to hundreds of merchants, a single large merchant knowledge base slows down search for all other tenants — a noisy neighbour problem with no clean solution inside pgvector.
+Qdrant solves this at the index level. Merchant ID is stored as a payload field, and Qdrant's filtered HNSW builds search paths that respect the filter during traversal — not after. Search performance stays consistent whether there are 10 or 10,000 merchants on the platform.
+Qdrant is self-hostable as a single Docker container, open-source, and adds minimal operational overhead. The only engineering cost is coordinating writes across PostgreSQL (metadata) and Qdrant (vectors) via BullMQ — a manageable pattern that provides a clean separation of concerns.
+
+10. Chatbot Backend Tech Stack
+The chatbot backend is a dedicated runtime concern within the platform. It powers live chat, knowledge retrieval, answer generation, human handoff coordination, and quality monitoring.
+
+Recommended Chatbot Backend Stack
+
+Layer / Concern
+Technology
+Why It Was Chosen
+NestJS modules
+Chatbot API & orchestration
+Handles tenant access control, session management, operational APIs, and integration with the broader platform.
+Python workers
+AI processing layer
+LLM orchestration, document parsing, embedding generation, retrieval ranking, and summarization. Python has the strongest ecosystem for these tasks.
+Qdrant
+Vector search & retrieval
+Stores merchant knowledge embeddings in a single collection with merchant ID as a payload filter. Filtered HNSW ensures every retrieval query is scoped to the correct tenant at the index level — fast and isolated regardless of total platform vector count.
+Redis pub/sub
+Real-time coordination
+Manages agent presence signals, typing indicators, handoff events, and rate limiting across concurrent sessions.
+BullMQ
+Async AI task queue
+Knowledge ingestion, re-indexing, summarization, and retry logic run as durable background jobs.
+LiteLLM
+LLM provider abstraction
+Provides a unified API surface across OpenAI, Anthropic, Cohere, and self-hosted models. Handles fallback routing, cost tracking per tenant, and model swapping without rewriting the pipeline. Chosen over building a custom abstraction — LiteLLM is production-tested and actively maintained.
+LlamaGuard + custom scoring
+Moderation & guardrails
+LlamaGuard (Meta, open-source, self-hostable) handles content safety classification. Custom confidence scoring detects hallucination risk by comparing response claims against retrieved chunk content. Regex-based PII patterns prevent data leakage. Together these form a layered quality enforcement system.
+OpenTelemetry + Langfuse
+AI observability
+OpenTelemetry for distributed tracing across NestJS and Python workers. Langfuse specifically for LLM observability — token usage, latency per model, prompt versions, quality event logging, and per-tenant cost attribution. Chosen over generic APM tools because Langfuse understands LLM-specific metrics natively.
+
+Why NestJS + Python Workers?
+NestJS is well-suited for structured APIs, multi-tenant access control, and platform-level orchestration.
+Python has a deeper ecosystem for AI development — document parsing, embedding models, LLM frameworks, and ranking logic are all significantly easier to implement and iterate on in Python.
+This hybrid approach gives the platform operational structure without sacrificing AI development capability.
+
+11. Knowledge Base Pipeline — How the Chatbot Learns
+The knowledge base is the foundation of chatbot quality. It is not a static FAQ file — it is a living, versioned, multi-source intelligence layer that the chatbot queries in real time to produce accurate, store-aware answers. Understanding how this pipeline works end-to-end is critical to understanding why the recommended tech stack is structured the way it is.
+
+The Core Principle
+The chatbot does not memorize answers. It retrieves relevant knowledge at the moment a customer asks a question, combines it with conversation context, and passes it to the language model to generate a precise, grounded response.
+This approach — called Retrieval-Augmented Generation (RAG) — means the chatbot is always drawing from the merchant's actual, current knowledge rather than hallucinating from general training data.
+
+Stage 1 — Ingestion: Getting Knowledge into the System
+The first stage of the pipeline is ingestion — converting raw merchant content into a form the system can process. Merchants provide knowledge through multiple source types, and each requires a different parsing strategy.
+
+Source Types and How They Are Parsed
+
+Source Type
+Tool / Method
+What Happens
+Website URL
+Crawlee (Node.js) + BeautifulSoup (Python)
+Crawlee handles browser-rendered pages and follows internal links. BeautifulSoup strips HTML to clean text. Crawlee chosen over Scrapy for its modern async architecture and anti-bot evasion built in.
+Sitemap URL
+sitemap-parser + Crawlee
+All URLs listed in the sitemap are fetched and processed as individual pages in a batch job.
+PDF Upload
+PyMuPDF (fitz)
+Fastest Python PDF parser — extracts text, tables, and layout metadata accurately. Chosen over pdfplumber (slower, less accurate on complex layouts) and PyPDF2 (deprecated). For scanned PDFs, OCR is applied via Tesseract or AWS Textract.
+CSV Upload
+pandas
+Rows are parsed and each row or logical group is converted into a structured text chunk for indexing.
+DOCX / TXT
+python-docx / plain read
+Document structure is preserved where possible — headings and paragraphs become semantically meaningful chunks.
+Manual Q&A
+Direct input via merchant UI
+Each question-answer pair is stored directly as a pre-formed chunk, bypassing the parsing step entirely.
+Product Sync
+Shopify / WooCommerce REST API
+Product title, description, variants, price, and availability are fetched and structured into per-product knowledge records.
+
+All ingestion tasks are dispatched as background jobs via BullMQ. This means ingestion never blocks the merchant UI, supports automatic retries with exponential backoff on failure, and gives the operations team full visibility into job status, failure reason, and processing history. Raw source files — PDFs, CSVs, uploaded documents — are stored in object storage (S3-compatible) before processing begins, so the original artifact is always preserved and re-processing is possible without the merchant re-uploading.
+
+Stage 2 — Chunking: Splitting Content into Retrievable Units
+Once raw content is parsed into clean text, it must be split into chunks — smaller, semantically coherent units that can be independently retrieved and passed to the language model. This step has a significant impact on answer quality and is often where naive implementations fail.
+
+Chunking Strategy
+	•	Chunks are typically 300–600 tokens in length — large enough to contain meaningful context, small enough to be precise in retrieval.
+	•	Overlap is applied between adjacent chunks (typically 50–100 tokens) so that information spanning a chunk boundary is not lost.
+	•	Semantic boundaries are preferred over fixed-size splits — paragraph breaks, heading transitions, and sentence endings are used as natural split points where possible.
+	•	Each chunk is stored with metadata: source ID, source type, page number or URL, merchant ID, version number, and creation timestamp.
+
+Why Chunking Quality Matters
+If chunks are too large, the retrieval step returns too much irrelevant context and the model's answer becomes diluted.
+If chunks are too small, important context is split across multiple chunks and the model may receive incomplete information.
+Getting chunking right is one of the highest-leverage engineering decisions in the entire RAG pipeline.
+
+Recommended Tool
+LlamaIndex's SentenceSplitter is the recommended chunking tool for this pipeline. While LangChain's RecursiveCharacterTextSplitter is widely used, LlamaIndex is purpose-built for RAG pipelines — its chunking, indexing, and retrieval primitives are more cohesive and require significantly less configuration to produce production-quality results. LangChain is a broader orchestration framework with more moving parts, which introduces unnecessary complexity when the primary goal is a clean, reliable RAG pipeline. LlamaIndex is also more actively maintained specifically for retrieval use cases as of 2025–2026.
+
+Stage 3 — Embedding: Converting Text into Vectors
+Once chunks are created, each one is passed through an embedding model — a neural network that converts text into a numerical vector. These vectors capture semantic meaning: chunks that discuss similar topics end up close together in vector space, even if they use different words. This is what enables the chatbot to find relevant knowledge for a question it has never seen before.
+
+Recommended Embedding Stack
+
+Option
+Provider
+Recommendation
+text-embedding-3-small
+OpenAI
+Best default choice. High quality, low cost, fast. 1536-dimensional vectors. Widely used in production RAG systems.
+text-embedding-3-large
+OpenAI
+Higher accuracy for complex or technical knowledge bases. Larger vectors, slightly higher cost.
+embed-english-v3.0
+Cohere
+Strong alternative, especially for multilingual merchant knowledge bases.
+all-MiniLM-L6-v2
+HuggingFace (self-hosted)
+Zero API cost. Suitable if data privacy requires on-premise embedding. Slightly lower quality than OpenAI.
+
+Embedding generation runs as a BullMQ background job triggered after chunking completes. Each chunk's vector — along with its text and metadata payload — is upserted into Qdrant. The chunk text and source metadata (source ID, merchant ID, version, timestamp) are also written to PostgreSQL for relational querying, sync history tracking, and version management. Qdrant owns the vector search layer. PostgreSQL owns the structured metadata layer. BullMQ coordinates the write to both in sequence, with retry handling if either write fails.
+
+Stage 4 — Storage: Where Everything Lives
+The knowledge base data is distributed across three storage layers, each optimized for a different type of access:
+
+Storage Layer
+Technology
+What Is Stored There
+Relational store
+PostgreSQL
+Source records, chunk metadata, sync history, version records, merchant isolation keys, and all job tracking data.
+Vector store
+Qdrant
+Embedding vectors stored with merchant ID as a payload field. Filtered HNSW index scopes every similarity search to the querying merchant's vectors — fast, isolated, and scalable across any number of tenants.
+Object storage
+S3 / R2 / MinIO
+Raw uploaded files — PDFs, CSVs, DOCXs — stored as immutable artifacts. Re-processing is possible without merchant re-upload.
+
+Stage 5 — Retrieval: Finding the Right Knowledge at Query Time
+When a customer sends a message in the chatbot, the platform does not simply pass the question to the language model. It first retrieves the most relevant knowledge chunks from the vector store, then constructs a precise, context-rich prompt. This is the core of the RAG pattern.
+
+Retrieval Steps
+	•	The customer's message is passed through the same embedding model used during ingestion, producing a query vector.
+	•	A filtered HNSW similarity search is executed against Qdrant using cosine similarity. The merchant ID is passed as a payload filter — Qdrant searches only within that merchant's vectors at the index level, not across the entire collection.
+	•	This means tenant isolation is enforced inside the vector database itself, not in application code — a fundamental security and performance guarantee.
+	•	The top-K most relevant chunks are returned (typically 5–10), already scoped to the correct merchant.
+	•	An optional re-ranking step (using Cohere Rerank or a cross-encoder model) further orders the retrieved chunks by relevance before they are passed to the language model.
+	•	The current conversation history is appended alongside the retrieved chunks to give the model full context for a multi-turn response.
+
+Why Qdrant's Filtered HNSW Is Critical for Multi-Tenancy
+With pgvector, a similarity search scans the entire index and filters by merchant ID after the fact — wasting compute on every other merchant's vectors.
+Qdrant's filtered HNSW builds the search index with payload filters in mind, so the merchant ID filter is applied during the search itself — not after it.
+This means search latency stays consistent whether the platform has 10 merchants or 10,000. One noisy merchant with a large knowledge base cannot degrade performance for others.
+Tenant isolation is also stronger — enforced at the database index level, not solely in application code.
+
+Stage 6 — Generation: Producing the Answer
+With retrieved chunks and conversation context assembled, the system constructs a prompt and sends it to the language model. The model generates a response grounded in the retrieved knowledge rather than its general training data.
+
+Recommended LLM Stack
+
+Role
+Recommended Model
+Rationale
+Primary answer generation
+GPT-4o / Claude 3.5 Sonnet
+Best balance of answer quality, instruction-following, and cost for production chatbot use cases.
+Fallback / cost tier
+GPT-4o-mini / Claude Haiku
+Lower cost for high-volume or low-complexity queries. Can be routed based on query classification.
+Embedding generation
+text-embedding-3-small
+Consistent, high-quality embeddings at low cost. Same model used at ingestion and retrieval time.
+Re-ranking
+Cohere Rerank v3
+Improves retrieval precision without changing the embedding model. Applied after vector search, before generation.
+
+The platform should abstract the LLM provider behind an interface so that models can be swapped, upgraded, or mixed without rewriting the pipeline. LiteLLM is the recommended abstraction library — it provides a unified API surface across OpenAI, Anthropic, Cohere, and self-hosted models, with built-in fallback and cost tracking.
+
+Stage 7 — Guardrails & Moderation
+Raw model output is not returned to the customer directly. Every response passes through a guardrail layer before delivery. This is non-negotiable for a commerce assistant operating under a merchant's brand.
+
+	•	Content moderation screens for harmful, offensive, or off-brand language before the response is sent.
+	•	Scope enforcement detects when the chatbot is being asked to answer questions outside the merchant's configured domain and triggers a graceful fallback response.
+	•	Hallucination risk detection flags responses that contain specific claims not supported by any retrieved chunk, routing them for human review or suppression.
+	•	PII detection prevents the model from echoing back sensitive customer data such as card numbers, passwords, or government identifiers.
+
+Recommended tools: LlamaGuard (open-source, self-hostable) for content moderation, custom confidence scoring for hallucination risk, and standard regex-based PII patterns for data leak prevention.
+
+Complete Pipeline — Tech Stack Summary
+The full knowledge base pipeline from merchant upload to chatbot answer:
+
+#
+Pipeline Stage
+Technology
+Role in the Pipeline
+1
+Ingestion & Parsing
+Crawlee, PyMuPDF, pandas, python-docx
+Parse raw source files into clean text. PyMuPDF chosen over pdfplumber for speed and layout accuracy.
+2
+Job Orchestration
+BullMQ + Redis 7+
+Dispatch, retry, and monitor all async ingestion and embedding jobs.
+3
+Raw File Storage
+Cloudflare R2
+Store original uploaded files. R2 chosen over S3 — identical API, zero egress fees.
+4
+Chunking
+LlamaIndex SentenceSplitter
+Split parsed text into overlapping, semantically coherent chunks. LlamaIndex chosen over LangChain for its purpose-built RAG primitives and simpler configuration.
+5
+Embedding Generation
+OpenAI text-embedding-3-small
+Convert each chunk into a high-dimensional vector capturing semantic meaning.
+6
+Vector Storage
+Qdrant
+Store embedding vectors with merchant ID as payload. Filtered HNSW scopes every search to the correct tenant at index level.
+7
+Query Embedding
+OpenAI text-embedding-3-small (same model)
+Convert the customer's message into a query vector at inference time.
+8
+Similarity Search
+Qdrant filtered HNSW
+Retrieve top-K chunks scoped to the querying merchant's vectors — isolation enforced at the index, not in application code.
+9
+Re-ranking
+Cohere Rerank v3
+Re-order retrieved chunks by relevance before passing to the LLM.
+10
+Answer Generation
+GPT-4o / Claude 3.5 Sonnet via LiteLLM
+Generate a grounded, context-aware response from retrieved knowledge.
+11
+Guardrails
+LlamaGuard + custom confidence scoring
+Moderate, scope-check, and PII-scan the response before delivery.
+12
+Observability
+OpenTelemetry + Langfuse
+Distributed tracing across workers. Langfuse for LLM-specific metrics — token usage, latency, per-tenant cost.
+13
+Delivery
+NestJS WebSocket gateway
+Stream the final response to the customer's chatbot widget in real time.
+
+12. AI, CRM & Data Architecture
+The platform's data architecture should treat every merchant as an isolated tenant from the ground up. Data ingestion should be event-driven, operationally visible, and designed for resilience.
+
+Knowledge & Retrieval Model
+	•	Retrieval-augmented generation (RAG) combines merchant knowledge, product data, conversation context, and customer context to produce accurate, store-aware answers — as described in full in Section 11.
+	•	Knowledge and product sync are traceable, retryable, and version-aware — giving merchants confidence in what the chatbot knows at any point in time.
+	•	Human handoff preserves full transcript continuity so agents never need to ask customers to repeat themselves.
+
+Customer Intelligence
+	•	RFM scores computed on a scheduled or event-assisted basis depending on data volume.
+	•	Customer 360 profiles unify store behavior, support activity, segmentation, and automation history.
+	•	Segment membership changes trigger automation journeys automatically when configured.
+
+Design Principle
+This architecture is deliberately richer than a static FAQ-style system because the product goal is not only answering basic questions.
+The platform is designed to enable store-aware, customer-aware, and business-aware interactions — a level of intelligence that creates meaningful competitive differentiation.
+
+13. Monorepo & Engineering Standards
+The recommended engineering model is a single monorepo containing all platform surfaces and shared packages. This keeps cross-cutting concerns — types, UI patterns, API contracts, and design conventions — aligned as the product grows.
+
+Proposed Repository Structure
+
+apps/
+  merchant-web    ← Merchant Next.js application
+  admin-web       ← Admin Next.js application
+  api             ← NestJS platform backend
+
+packages/
+  chat-widget     ← Embeddable storefront chatbot
+  ui              ← Shared UI component library
+  types           ← Shared domain type definitions
+  config          ← Shared config, constants, env schemas
+
+Engineering Standards
+The engineering workflow must include the following from day one:
+	•	CI pipeline: linting, type checking, unit tests, and build validation on every pull request
+	•	Environment separation: local, staging, and production with isolated credentials and config
+	•	Secure secret management: no secrets in source control; environment-variable-based configuration
+	•	Contract-driven API design: typed API contracts shared via the types package
+	•	Observability: structured logging, distributed tracing, and error monitoring across all services
+	•	Disciplined release workflow: feature branches, pull request reviews, staged deployments
+
+Why Monorepo Over Separate Repos?
+Shared types, UI patterns, and API contracts are significantly easier to maintain when the codebase evolves together.
+Separate repositories at this stage would increase coordination cost, introduce type drift, and slow down cross-surface feature development.
+The monorepo approach is the standard choice for mature SaaS products with multiple interconnected surfaces.
+
+14. Tech Stack Audit & Verification
+Every technology in this document has been reviewed against the specific requirements of this platform — multi-tenancy, RAG pipelines, embedded widgets, SaaS dashboards, and commerce integrations. The table below records the verdict for each item: confirmed as the best fit, replaced with a better alternative, or settled where the original specification listed multiple options without committing to one.
+
+Technology
+Area
+Verdict
+Reasoning
+Next.js
+Frontend
+✅  Confirmed
+App Router, server components, monorepo-ready layouts, and clean public/private route separation. The right choice over Vite for a multi-surface SaaS product.
+TypeScript
+Frontend
+✅  Confirmed
+Non-negotiable at this scale. Shared types across all platform surfaces prevent contract drift as the schema grows.
+Tailwind CSS
+Frontend
+✅  Confirmed
+Utility-first, fast to iterate, no framework lock-in. Correct choice over MUI or Ant Design for a product that needs a custom visual identity.
+shadcn/ui + Radix
+Frontend
+✅  Confirmed
+Accessible, composable, fully customisable primitives. Avoids the opinionated styling of heavier component libraries.
+Zustand
+Frontend
+✅  Confirmed
+Best-fit global client state manager for this product. Handles session, active store, notifications, and wizard state with minimal boilerplate. No need for Redux at this scale.
+TanStack Query
+Frontend
+✅  Confirmed
+The standard for server state in React. Caching, invalidation, retries, and background refetch cover all API data needs.
+use-debounce
+Frontend
+✅  Confirmed
+Provides useDebouncedValue and useDebouncedCallback — the cleanest debounce integration with Zustand and TanStack Query.
+React Hook Form + Zod
+Frontend
+✅  Confirmed
+Industry standard for form state and schema validation in React. Reduces complexity across all form-heavy flows.
+Recharts
+Frontend
+🔄  Settled
+Replaced 'Recharts / ECharts'. ECharts uses an imperative instance-based API that conflicts with React's rendering model. Recharts is natively React + D3, declarative, and fully sufficient for SaaS dashboards.
+Storybook
+Frontend
+✅  Confirmed
+Standard tool for shared component documentation across multiple frontend surfaces. Reduces duplication and improves onboarding.
+tsup
+Widget
+🔄  Settled
+Replaced 'Vite / tsup / Rollup'. Vite is for apps, not widget bundles. Rollup requires manual config. tsup is zero-config, TypeScript-first, outputs ESM+CJS, and produces the smallest bundles for embedded use cases.
+Shadow DOM
+Widget
+🔄  Settled
+Replaced 'Shadow DOM / iframe'. iframes require postMessage for bidirectional communication, break mobile scroll, and cause z-index issues in Shopify/WooCommerce themes. Shadow DOM provides full encapsulation without these runtime problems.
+WebSocket (widget)
+Widget
+🔄  Settled
+Replaced 'WebSocket / SSE client'. Chat is bidirectional — WebSocket is the correct protocol. SSE is unidirectional and is used separately for admin monitoring feeds, not in the widget.
+i18next + react-i18next
+Widget
+🔄  Settled
+Replaced vague 'i18n support'. i18next is the most widely adopted React i18n library. Supports lazy-loaded locale files to keep the widget bundle small.
+NestJS + TypeScript
+Backend
+✅  Confirmed
+Best structured framework for a multi-domain Node.js application. Modularity, DI, and decorators map well to the platform's bounded domains.
+PostgreSQL
+Backend
+✅  Confirmed
+Correct for the relational core of the platform. Tenants, plans, stores, conversations, and audit logs need transactional integrity.
+Qdrant
+Backend
+🔄  Replaced
+Replaced pgvector. pgvector's HNSW index does not filter by tenant during search — it scans all vectors then filters. Qdrant's filtered HNSW applies the tenant filter during index traversal. Critical for multi-tenant performance at scale.
+Redis 7+
+Backend
+🔄  Updated
+Version pinned to 7+. BullMQ requires Redis 6.2+ for stream commands. Redis 7 adds multi-part AOF for improved persistence. Version matters and must be specified explicitly.
+BullMQ
+Backend
+✅  Confirmed
+Best async job queue for Node.js + TypeScript. Built on Redis Streams, supports retries, backoff, prioritisation, and Bull Board monitoring UI. Correct over Agenda or Bee-Queue.
+Cloudflare R2
+Backend
+🔄  Replaced
+Replaced generic 'S3 / R2 / MinIO'. R2 is S3-compatible (zero migration cost) but has zero egress fees. For a RAG platform processing large document volumes, S3 egress costs accumulate significantly. R2 eliminates this.
+WebSocket + SSE
+Backend
+🔄  Settled
+Clarified split: WebSocket for bidirectional chat sessions. SSE for unidirectional admin monitoring streams. Each used where it is the natural protocol fit.
+LiteLLM
+AI
+✅  Confirmed
+Best LLM abstraction library. Unified API across OpenAI, Anthropic, Cohere, and self-hosted models. Built-in fallback routing and per-tenant cost tracking. Production-tested and actively maintained.
+LlamaIndex
+AI
+🔄  Replaced
+Replaced LangChain for chunking and RAG pipeline. LlamaIndex is purpose-built for RAG — chunking, indexing, and retrieval primitives are cohesive and require less configuration. LangChain is broader but introduces unnecessary complexity for a focused retrieval pipeline.
+PyMuPDF (fitz)
+AI
+🔄  Settled
+pdfplumber removed. PyMuPDF is faster, more accurate on complex layouts, and handles both text and table extraction. pdfplumber is slower and less reliable on multi-column or image-heavy documents. One tool, not two.
+Crawlee
+AI
+✅  Confirmed
+Best web crawling library for this use case. Handles browser-rendered pages, anti-bot evasion, and async crawl queues. Correct over Scrapy for a Node.js/Python hybrid stack.
+OpenAI text-embedding-3-small
+AI
+✅  Confirmed
+Best default embedding model — high quality, low cost, 1536-dimensional vectors. Same model used at ingestion and retrieval time to ensure vector space consistency.
+Cohere Rerank v3
+AI
+✅  Confirmed
+Best re-ranking model for RAG pipelines. Significantly improves retrieval precision without changing the embedding model or vector store.
+GPT-4o / Claude 3.5 Sonnet
+AI
+✅  Confirmed
+Best-in-class models for instruction-following and grounded answer generation. Both available via LiteLLM abstraction. Routed based on cost, latency, or compliance requirements.
+LlamaGuard
+AI
+✅  Confirmed
+Open-source, self-hostable content safety classifier from Meta. Best fit for a platform that needs moderation without sending customer data to a third-party moderation API.
+OpenTelemetry + Langfuse
+AI
+🔄  Added
+Replaced vague 'observability tooling'. OpenTelemetry for distributed tracing. Langfuse for LLM-specific observability — prompt versions, token usage, latency per model, and per-tenant cost attribution. Generic APM tools do not understand LLM metrics natively.
+
+Audit Legend
+✅  Confirmed — Technology reviewed and validated as the best fit for this specific platform and use case.
+🔄  Replaced — Original choice was suboptimal; a better alternative has been substituted with reasoning documented.
+🔄  Settled — Original specification listed multiple options without committing; a single definitive choice has been made.
+🔄  Updated — Technology retained but configuration or version details corrected.
+🔄  Added — Technology was missing from the original spec; added to fill a gap in the stack.
+
+15. Conclusion
+ProvisCommerce AI should be approached not as a frontend refresh, but as a complete product-platform rebuild. The current repository demonstrates a clear and well-considered product direction. The next phase is to turn that direction into a production-grade, multi-tenant SaaS platform.
+
+Five Platform Surfaces
+
+01
+Merchant Growth Workspace
+The primary merchant interface — store management, chatbot configuration, knowledge ingestion, conversations, CRM, campaigns, and analytics.
+02
+Admin Operations Console
+Internal command center for merchant governance, operational monitoring, AI quality oversight, billing, and compliance.
+03
+Embeddable Storefront Chatbot
+Lightweight React widget distributed via CDN script — brand-configurable, isolated, and performant across any storefront.
+04
+Storefront Integration Layer
+CDN delivery, Shopify App Embed, WooCommerce plugin, and plain script fallback — with domain allowlisting and versioned deployment.
+05
+Chatbot Intelligence Backend
+NestJS + Python AI workers powering retrieval, answer generation, human handoff, quality monitoring, and automation.
+
+If implemented with the architecture described in this document, the platform can serve both operational support use cases and revenue-growth use cases simultaneously — positioning ProvisCommerce AI as a comprehensive commerce intelligence layer, not simply a chatbot tool.
+
+This document is prepared for ProvisCommerce and is confidential.
